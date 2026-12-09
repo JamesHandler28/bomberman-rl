@@ -1,0 +1,7 @@
+models/
+pools/
+tb/
+logs/
+__pycache__/
+*.pyc
+STOP
