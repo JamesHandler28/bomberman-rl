@@ -1,0 +1,9 @@
+gymnasium==1.4.0
+matplotlib==3.11.1
+numpy==2.4.6
+pillow==12.3.0
+pygame==2.6.1
+sb3_contrib==2.9.2
+stable_baselines3==2.9.2
+tensorboard==2.22.0
+torch==2.14.1

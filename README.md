@@ -43,3 +43,16 @@ python viewer.py play hard
 ```
 
 Trained models are not included in the repository (they are large). Retrain with the run scripts, for example `python run_live.py bots 5`.
+## Reproducing the report
+
+Install everything with `pip install -r requirements.txt` (Python 3, CPU only). Training seeds are 0, 1, 2, and evaluation uses the fixed maps described above. Rough timing on a laptop CPU: a 200k-step run takes about 3.5 minutes, a 1M-step run about 18 minutes, and the 7M-step 11x11 runs about 2 hours.
+
+| Report section | Scripts |
+| --- | --- |
+| 4.1, 4.3 Scripted opponents, shaping | `run_all.py`, `eval_all.py` |
+| 4.4 Self-play pools, held-out opponent | `run_selfplay.py`, `run_long.py`, `run_holdout.py`, `elo.py`, `head2head.py` |
+| 4.5 Ablations | `run_ablate.py` |
+| 4.5 Larger 11x11 map | `run_11x11.py` |
+| 4.6 Rule change | `eval_solid.py` (with `BOMBERMAN_SOLID=1`) |
+
+All per-seed numbers are in `RESULTS.md`. The report's Section 8 describes how an AI assistant was used in this project.
