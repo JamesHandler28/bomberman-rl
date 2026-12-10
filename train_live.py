@@ -83,9 +83,16 @@ env = DummyVecEnv([lambda: Monitor(
                 size=SIZE, block_prob=BLOCKS, shaping=SHAPING, max_steps=CAP),
     filename=f"logs/log_{tag}")])
 env.seed(SEED)
-model = MaskablePPO("MlpPolicy", env, seed=SEED, verbose=0, n_steps=1024, batch_size=256,
-                    learning_rate=3e-4, tensorboard_log="tb")
-model.learn(total_timesteps=TOTAL, callback=LiveCallback(), tb_log_name=tag)
+RESUME = os.environ.get("RESUME") == "1"
+if RESUME:
+    # continue from the saved final model (a copy of it is kept as ..._1M by hand)
+    model = MaskablePPO.load(f"models/model_{tag}", env=env, tensorboard_log="tb", device="cpu")
+    print(f"RESUME {tag} from {model.num_timesteps} steps", flush=True)
+else:
+    model = MaskablePPO("MlpPolicy", env, seed=SEED, verbose=0, n_steps=1024, batch_size=256,
+                        learning_rate=3e-4, tensorboard_log="tb")
+model.learn(total_timesteps=TOTAL, callback=LiveCallback(), tb_log_name=tag,
+            reset_num_timesteps=not RESUME)
 model.save(f"models/model_{tag}")
 
 for opp in ("random", "danger", "chase"):

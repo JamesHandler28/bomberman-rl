@@ -165,3 +165,19 @@ Hypothesis (untested): new-rule agents never saw boards where both players share
 | random | 100-0-0 | 99-1-0 | 100-0-0 |
 | danger | 72-23-5 | 35-57-8 | 70-27-3 |
 | chase (held out) | 91-5-4 | 17-70-13 | 94-1-5 |
+
+## 13. 11x11, bots-only pool, 1M steps (new rule, shaped, 400-step cap; python run_live.py bots 11 with BOMBERMAN_SOLID=1; 100 maps, W-D-L)
+| Opponent | seed 0 | seed 1 | seed 2 |
+| --- | --- | --- | --- |
+| random | 98-0-2 | 98-0-2 | 99-0-1 |
+| danger | 58-34-8 | 42-35-23 | 65-23-12 |
+| chase | 69-16-15 | 40-34-26 | 48-29-23 |
+Mean wins: danger 55, chase 52. Curves were still rising when stopped.
+
+## 14. 11x11 resumed to 7,001,088 steps (same settings; python run_live.py bots 11 with RESUME=1, BOMBERMAN_SOLID=1; 100 maps, W-D-L)
+| Opponent | seed 0 | seed 1 | seed 2 |
+| --- | --- | --- | --- |
+| random | 99-1-0 | 100-0-0 | 100-0-0 |
+| danger | 84-13-3 | 82-11-7 | 91-9-0 |
+| chase | 89-8-3 | 94-3-3 | 91-6-3 |
+Mean wins: danger 86, chase 91. The 1M models (section 13) were backed up and then trained further.
