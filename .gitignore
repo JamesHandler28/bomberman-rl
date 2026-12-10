@@ -4,4 +4,4 @@ tb/
 logs/
 __pycache__/
 *.pyc
-STOP
+models_1M/
